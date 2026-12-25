@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>泰国公路之旅 · 2027</title>
+
+  <meta name="theme-color" content="#140724" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="泰国公路之旅" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%2386198f'/%3E%3Ctext x='90' y='112' text-anchor='middle' font-family='-apple-system,sans-serif' font-size='72' font-weight='800' fill='white'%3ETH%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%2386198f'/%3E%3Ctext x='96' y='120' text-anchor='middle' font-family='-apple-system,sans-serif' font-size='76' font-weight='800' fill='white'%3ETH%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%222027%20Thailand%20Road%20Trip%22%2C%22short_name%22%3A%22%E6%B3%B0%E5%9B%BD%E5%85%AC%E8%B7%AF%E4%B9%8B%E6%97%85%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230c0416%22%2C%22theme_color%22%3A%22%2386198f%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%2796%27%2520fill%3D%27%252386198f%27%2F%253E%253Ctext%2520x%3D%27256%27%2520y%3D%27320%27%2520text-anchor%3D%27middle%27%2520font-family%3D%27sans-serif%27%2520font-size%3D%27200%27%2520font-weight%3D%27800%27%2520fill%3D%27white%27%253ETH%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-void: #0c0416;
+      --bg-card: #1a0b2e;
+      --bg-card-hover: #24103f;
+      --bg-pill: #1f0e38;
+      --border-dim: rgba(255, 255, 255, 0.14);
+      --accent-pink: #f43f8e;
+      --accent-coral: #e05a47;
+      --accent-purple: #7c3aed;
+      --accent-gold: #facc15;
+      --text-main: #ffffff;
+      --text-muted: #c4b5d8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Sunset temple hero banner */
+    .sunset-hero {
+      position: relative;
+      background: linear-gradient(180deg, #3b0764 0%, #86198f 38%, #db2777 66%, #f97316 92%, #fbbf24 100%);
+      overflow: hidden;
+    }
+
+    .sunset-road {
+      position: relative;
+      height: 54px;
+      background: #120621;
+      border-top: 2px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .road-dashes {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 3px;
+      transform: translateY(-50%);
+      background-image: repeating-linear-gradient(
+        90deg,
+        #facc15 0px,
+        #facc15 24px,
+        transparent 24px,
+        transparent 52px
+      );
+      opacity: 0.9;
+    }
+
+    /* Smooth van motion along road (no hover shake) */
+    @keyframes vanCruise {
+      0% { transform: translateX(-140px); }
+      100% { transform: translateX(calc(100vw + 140px)); }
+    }
+
+    @keyframes vanBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2.5px); }
+    }
+
+    .van-mover {
+      position: absolute;
+      top: -26px;
+      left: 0;
+      animation: vanCruise 16s linear infinite;
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .van-body-bounce {
+      animation: vanBounce 0.55s ease-in-out infinite;
+    }
+
+    /* Animated Destination Icons for Day Banners */
+    @keyframes iconDrive {
+      0%, 100% { transform: translateX(-3px) translateY(0); }
+      25% { transform: translateX(0px) translateY(-1.5px); }
+      50% { transform: translateX(3px) translateY(0); }
+      75% { transform: translateX(0px) translateY(-1.5px); }
+    }
+
+    @keyframes iconFloatGlow {
+      0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 2px rgba(253, 224, 71, 0.35)); }
+      50% { transform: translateY(-3px); filter: drop-shadow(0 0 9px rgba(253, 224, 71, 0.78)); }
+    }
+
+    @keyframes iconSwayShimmer {
+      0%, 100% { transform: rotate(-3deg); opacity: 0.92; }
+      50% { transform: rotate(3deg); opacity: 1; }
+    }
+
+    @keyframes iconBoatBob {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-3px) rotate(2deg); }
+    }
+
+    @keyframes iconSunsetPulse {
+      0%, 100% { transform: translateY(1px) scale(0.97); filter: drop-shadow(0 0 3px rgba(251, 191, 36, 0.4)); }
+      50% { transform: translateY(-2px) scale(1.04); filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.85)); }
+    }
+
+    .anim-drive { animation: iconDrive 2.2s ease-in-out infinite; pointer-events: none; }
+    .anim-temple { animation: iconFloatGlow 3s ease-in-out infinite; pointer-events: none; }
+    .anim-shrine { animation: iconSwayShimmer 3.2s ease-in-out infinite; transform-origin: center bottom; pointer-events: none; }
+    .anim-boat { animation: iconBoatBob 2.6s ease-in-out infinite; transform-origin: center center; pointer-events: none; }
+    .anim-sunset { animation: iconSunsetPulse 3.4s ease-in-out infinite; transform-origin: center bottom; pointer-events: none; }
+
+    /* Highlighted Next-Stop Card */
+    .next-stop-card {
+      background: radial-gradient(circle at top left, rgba(244, 63, 142, 0.22), rgba(26, 11, 46, 0.96) 65%);
+      border: 1.5px solid rgba(244, 63, 142, 0.72);
+      box-shadow: 0 0 28px rgba(244, 63, 142, 0.22), inset 0 0 24px rgba(244, 63, 142, 0.08);
+    }
+
+    /* Day Banners */
+    .day-banner-north {
+      background: linear-gradient(90deg, #4c1d95 0%, #6d28d9 55%, #7e22ce 100%);
+    }
+    .day-banner-temple {
+      background: linear-gradient(90deg, #9a3412 0%, #c2410c 55%, #ea580c 100%);
+    }
+    .day-banner-mall {
+      background: linear-gradient(90deg, #115e59 0%, #0f766e 60%, #0d9488 100%);
+    }
+    .day-banner-market {
+      background: linear-gradient(90deg, #9d174d 0%, #be185d 55%, #db2777 100%);
+    }
+    .day-banner-south {
+      background: linear-gradient(90deg, #4338ca 0%, #6d28d9 55%, #9333ea 100%);
+    }
+
+    /* Filter pills: strictly NO transform/scale on hover */
+    .filter-pill {
+      background: var(--bg-pill);
+      color: #e9d5ff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .filter-pill:hover {
+      background: #2e1652;
+      border-color: rgba(244, 63, 142, 0.55);
+    }
+    .filter-pill.is-active {
+      background: #ffffff;
+      color: #120621;
+      border-color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Stop rows & smooth click-to-expand dropdown */
+    .stop-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .stop-row:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(244, 63, 142, 0.45);
+    }
+    .stop-row.is-open {
+      border-color: #facc15;
+      background: #210e3b;
+    }
+    .stop-row.is-checked .stop-title {
+      text-decoration: line-through;
+      color: #9ca3af;
+    }
+
+    /* Compact animated category badges (no hover shake) */
+    .cat-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .cash-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 9999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(250, 204, 21, 0.14);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      white-space: nowrap;
+    }
+
+    .cash-chip.is-free {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .stop-drawer {
+      display: none;
+    }
+    .stop-row.is-open .stop-drawer {
+      display: block;
+    }
+
+    .check-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #d8b4fe;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .check-circle.is-done {
+      background: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+
+    .cash-box {
+      background: #120621;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-nav {
+      background: linear-gradient(135deg, #e11d48 0%, #c2410c 100%);
+      color: #ffffff;
+      transition: opacity 0.15s ease;
+    }
+    .btn-nav:hover {
+      opacity: 0.92;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #111 !important; }
+      .stop-drawer { display: block !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- Top Utility Bar -->
+  <div class="no-print sticky top-0 z-30 flex items-center justify-between gap-2 px-4 py-2.5 bg-[#0c0416]/90 backdrop-blur border-b border-white/10">
+    <div class="flex items-center gap-2 text-xs text-purple-200">
+      <span class="inline-block h-2 w-2 rounded-full bg-[#f43f8e]"></span>
+      <span id="top-status">~1,940 km · 14 站</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="btn-lang" type="button" class="rounded-full border border-white/20 bg-[#1f0e38] px-3 py-1 text-xs font-semibold text-white hover:bg-[#2e1652] transition">
+        EN / 中文
+      </button>
+      <button id="btn-print" type="button" class="hidden sm:inline-flex rounded-full border border-white/20 bg-[#1f0e38] px-3 py-1 text-xs font-semibold text-white hover:bg-[#2e1652] transition">
+        PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- Sunset Temple Silhouette Hero -->
+  <header class="sunset-hero">
+    <div class="mx-auto max-w-3xl px-4 pt-7 pb-3 text-center">
+      <p class="text-xs sm:text-sm font-semibold tracking-wide text-amber-100/95">
+        Padang Besar → Bangkok → Hua Hin
+      </p>
+      <h1 id="hero-title" class="mt-1.5 text-3xl sm:text-5xl font-black tracking-tight text-white drop-shadow">
+        泰国公路之旅
+      </h1>
+      <p id="hero-meta" class="mt-2 text-xs sm:text-sm font-semibold text-amber-100/95">
+        2027年3月24–28日 · 5天4夜 · 9人
+      </p>
+      <div class="mt-3 inline-flex items-center gap-2 rounded-full bg-black/25 px-3.5 py-1 text-xs font-semibold text-amber-100 backdrop-blur-sm border border-white/15">
+        <span id="progress-label">打卡进度</span>
+        <span id="progress-count" class="font-bold text-amber-300">0 / 14</span>
+      </div>
+    </div>
+
+    <!-- Sunset Temple Silhouette -->
+    <div class="relative h-24 sm:h-32 w-full overflow-hidden pointer-events-none" aria-hidden="true">
+      <svg viewBox="0 0 1200 160" preserveAspectRatio="xMidYMax slice" class="h-full w-full block">
+        <circle cx="600" cy="140" r="68" fill="#fde047" opacity="0.92" />
+        <path d="M0 160 L0 132 Q120 100 240 132 L252 104 L260 66 L268 104 L280 132 Q390 110 490 130 L515 110 L535 128 L555 96 L575 72 L585 44 L593 18 L600 4 L607 18 L615 44 L625 72 L645 96 L665 128 L685 110 L710 130 Q810 110 920 132 L932 104 L940 66 L948 104 L960 132 Q1080 100 1200 132 L1200 160 Z" fill="#2e094d" />
+      </svg>
+    </div>
+
+    <!-- Road with Animated Moving Chartered Van -->
+    <div class="sunset-road">
+      <div class="road-dashes"></div>
+      <div class="van-mover" aria-hidden="true">
+        <div class="van-body-bounce">
+          <svg viewBox="0 0 108 46" class="h-11 w-auto block drop-shadow-md" fill="none">
+            <!-- Van Body -->
+            <path d="M6 34V13a6 6 0 0 1 6-6h56c5 0 9 2.2 12 6l12 10c4 2.8 6 5.5 6 9v2a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3Z" fill="#ffffff" />
+            <!-- Magenta Stripe -->
+            <rect x="6" y="24" width="92" height="5" fill="#f43f8e" />
+            <!-- Windows -->
+            <path d="M14 11h16v10H12V13a2 2 0 0 1 2-2Z" fill="#3b0764" opacity="0.82" />
+            <rect x="34" y="11" width="18" height="10" rx="1.5" fill="#3b0764" opacity="0.82" />
+            <path d="M56 11h14l11 10H56V11Z" fill="#3b0764" opacity="0.82" />
+            <!-- Headlight -->
+            <rect x="93" y="26" width="5" height="4" rx="1.5" fill="#fde047" />
+            <!-- Wheels -->
+            <circle cx="24" cy="36" r="7.5" fill="#1e0b36" />
+            <circle cx="24" cy="36" r="3.5" fill="#fde047" />
+            <circle cx="77" cy="36" r="7.5" fill="#1e0b36" />
+            <circle cx="77" cy="36" r="3.5" fill="#fde047" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-3xl px-4 py-6 space-y-6">
+    <!-- Highlighted Next Stop Card -->
+    <section id="next-stop-box" class="next-stop-card rounded-2xl p-5 sm:p-6"></section>
+
+    <!-- Day Filter Pills -->
+    <nav id="day-pills" class="no-print flex flex-wrap items-center gap-2" aria-label="Day filter"></nav>
+
+    <!-- Day Sections & Expandable Stop Cards -->
+    <section id="itinerary-container" class="space-y-6"></section>
+
+    <!-- Cash Summary Section -->
+    <section class="rounded-2xl border border-white/15 bg-[#160827] p-5 sm:p-6 space-y-3 print-break-inside-avoid">
+      <div class="flex items-center gap-2">
+        <span class="text-xl" aria-hidden="true">💵</span>
+        <h2 id="cash-heading" class="text-lg font-extrabold text-white">每人预备现金</h2>
+      </div>
+      <p class="text-3xl sm:text-4xl font-black tracking-tight text-[#f43f8e]">THB 4,000–7,778</p>
+      <p class="text-sm font-semibold text-purple-200">≈ MYR 490–953</p>
+      <p id="cash-note" class="text-xs text-purple-300/80">不含包车租金、酒店与购物。1 THB ≈ 0.1225 MYR</p>
+      <div class="pt-3 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+        <div class="rounded-xl bg-[#120621] border border-white/10 p-3 flex items-center gap-2.5">
+          <span class="text-lg" aria-hidden="true">⛽</span>
+          <div>
+            <p class="text-purple-300" id="lbl-fuel">油费与过路费</p>
+            <p class="font-bold text-white">THB 4,500–7,000</p>
+          </div>
+        </div>
+        <div class="rounded-xl bg-[#120621] border border-white/10 p-3 flex items-center gap-2.5">
+          <span class="text-lg" aria-hidden="true">🎟️</span>
+          <div>
+            <p class="text-purple-300" id="lbl-tickets">门票与船费</p>
+            <p class="font-bold text-white">THB 1,500–3,000</p>
+          </div>
+        </div>
+        <div class="rounded-xl bg-[#120621] border border-white/10 p-3 flex items-center gap-2.5">
+          <span class="text-lg" aria-hidden="true">🍜</span>
+          <div>
+            <p class="text-purple-300" id="lbl-meals">合餐与休息站</p>
+            <p class="font-bold text-white">THB 2,000–4,000</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pre-Trip Checklist -->
+    <section class="rounded-2xl border border-white/15 bg-[#160827] p-5 sm:p-6 space-y-3 print-break-inside-avoid">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl" aria-hidden="true">🧳</span>
+          <h2 id="checklist-heading" class="text-lg font-extrabold text-white">行前检查</h2>
+        </div>
+        <span id="checklist-badge" class="text-xs font-bold text-amber-300">0 / 5</span>
+      </div>
+      <ul id="checklist-items" class="space-y-2.5 text-sm text-purple-100"></ul>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'th_roadtrip_neon_2027_v1';
+    const THB_TO_MYR = 0.1225;
+
+    const DAY_BANNERS = {
+      1: {
+        date: '24/3',
+        titleZh: '一路北上',
+        titleEn: 'Heading North',
+        cls: 'day-banner-north',
+        svg: `<svg viewBox="0 0 48 44" class="h-11 w-11 shrink-0 anim-drive text-amber-200" fill="none" aria-hidden="true">
+          <path d="M5 30V16a4 4 0 0 1 4-4h20c3 0 5 1 6.5 3l5.5 6c1.5 1.2 2 2.5 2 4v5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z" fill="rgba(255,255,255,0.92)"/>
+          <rect x="5" y="22" width="38" height="3.5" fill="#f43f8e"/>
+          <rect x="9" y="15" width="9" height="5" rx="1" fill="#4c1d95" opacity="0.85"/>
+          <rect x="20" y="15" width="9" height="5" rx="1" fill="#4c1d95" opacity="0.85"/>
+          <circle cx="14" cy="32" r="4.5" fill="#1f0936" stroke="#fde047" stroke-width="1.8"/>
+          <circle cx="34" cy="32" r="4.5" fill="#1f0936" stroke="#fde047" stroke-width="1.8"/>
+        </svg>`
+      },
+      2: {
+        date: '25/3',
+        titleZh: '寺庙与河岸',
+        titleEn: 'Temples & Riverside',
+        cls: 'day-banner-temple',
+        svg: `<svg viewBox="0 0 44 44" class="h-11 w-11 shrink-0 anim-temple text-amber-200" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+          <path d="M22 4v6" stroke-linecap="round"/>
+          <path d="M17 14h10l2 6H15l2-6Z" fill="rgba(253,224,71,0.28)"/>
+          <path d="M12 24h20l3 11H9l3-11Z" fill="rgba(253,224,71,0.18)"/>
+          <path d="M6 38h32" stroke-linecap="round"/>
+          <path d="M10 41c4-2 8-2 12 0s8 2 12 0" stroke="#fde047" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>`
+      },
+      3: {
+        date: '26/3',
+        titleZh: '祈福与逛街',
+        titleEn: 'Shrine & Shopping',
+        cls: 'day-banner-mall',
+        svg: `<svg viewBox="0 0 44 44" class="h-11 w-11 shrink-0 anim-shrine text-teal-100" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+          <path d="M7 36V19l15-9 15 9v17" fill="rgba(204,251,241,0.16)"/>
+          <path d="M17 36V25h10v11"/>
+          <path d="M22 5v3M14 9l1.5 2M30 9l-1.5 2" stroke="#fde047" stroke-linecap="round"/>
+          <path d="M5 36h34" stroke-linecap="round"/>
+        </svg>`
+      },
+      4: {
+        date: '27/3',
+        titleZh: '市集与华欣',
+        titleEn: 'Markets & Hua Hin',
+        cls: 'day-banner-market',
+        svg: `<svg viewBox="0 0 46 44" class="h-11 w-11 shrink-0 anim-boat text-pink-100" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+          <path d="M6 25c6 7 28 7 34 0l-4 6H10l-4-6Z" fill="rgba(255,255,255,0.22)"/>
+          <path d="M13 21h20l-2-5H15l-2 5Z" fill="rgba(253,224,71,0.3)"/>
+          <path d="M5 35c5-2 10 2 15 0s10 2 15 0 5 1 6 0" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M7 40h32" stroke="#fde047" stroke-width="1.5" stroke-dasharray="4 4" stroke-linecap="round"/>
+        </svg>`
+      },
+      5: {
+        date: '28/3',
+        titleZh: '满载南归',
+        titleEn: 'Heading South',
+        cls: 'day-banner-south',
+        svg: `<svg viewBox="0 0 44 44" class="h-11 w-11 shrink-0 anim-sunset text-amber-200" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+          <circle cx="22" cy="22" r="8" fill="rgba(251,191,36,0.35)"/>
+          <path d="M22 7v4M9 13l3 3M35 13l-3 3" stroke="#fde047" stroke-linecap="round"/>
+          <path d="M5 30h34" stroke-linecap="round"/>
+          <path d="M8 35c4-2 8 2 14 0s10 2 14 0" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`
+      }
+    };
+
+    const STOPS = [
+      { id: 1, icon: '🛂', day: 1, time: '06:00', shortZh: '出发关口', shortEn: 'Border Start', name: 'Padang Besar', lat: 6.6632, lng: 100.3204, thbMin: 0, thbMax: 0, cashTagZh: '免门票', cashTagEn: 'Free', noteZh: '办理泰马出入境通关，清点行李上车，沿 4 号公路北上（约 950 km）。', noteEn: 'Clear border immigration, load luggage, and head north on Highway 4 (~950 km).' },
+      { id: 2, icon: '🏨', day: 1, time: '19:30', shortZh: '距关口 ~950 km', shortEn: '~950 km from border', name: 'B2 China Town Yaowarat Premier Hotel', lat: 13.7418, lng: 100.5067, thbMin: 0, thbMax: 0, cashTagZh: '已订住宿', cashTagEn: 'Booked', noteZh: '曼谷 3 晚基地（24–27 Mar），位于唐人街旁，办理入住后休息。', noteEn: '3-night Bangkok base (24–27 Mar) next to Chinatown.' },
+      { id: 3, icon: '🍜', day: 1, time: '20:30', shortZh: '步行可达', shortEn: 'Walkable', name: 'Chinatown Bangkok (Yaowarat)', lat: 13.7401, lng: 100.5096, thbMin: 300, thbMax: 600, cashTagZh: '小吃与海鲜', cashTagEn: 'street food', noteZh: '24 小时热闹街区，下车后轻松吃海鲜、燕窝与街头小吃。', noteEn: 'Lively evening street food, seafood, and snacks.' },
+      { id: 4, icon: '🏯', day: 2, time: '08:30', shortZh: '车程 20–30 分钟', shortEn: '20–30 min drive', name: 'The Grand Palace', lat: 13.7500, lng: 100.4913, thbMin: 500, thbMax: 500, cashTagZh: '门票', cashTagEn: 'ticket', noteZh: '趁早避开酷热与团客，着装须遮肩及膝。', noteEn: 'Visit early to beat heat & crowds; modest attire required.' },
+      { id: 5, icon: '🥖', day: 2, time: '12:00', shortZh: '车程 15–20 分钟', shortEn: '15–20 min drive', name: 'Wang Lang Market', lat: 13.7554, lng: 100.4862, thbMin: 150, thbMax: 350, cashTagZh: '午餐与烘焙', cashTagEn: 'lunch & snacks', noteZh: '过河午餐，平价泰式小吃与烘焙（09:00–18:00）。', noteEn: 'Riverside lunch with Thai snacks and bakeries.' },
+      { id: 6, icon: '🛕', day: 2, time: '14:00', shortZh: '车程 10–15 分钟', shortEn: '10–15 min drive', name: 'Wat Arun Ratchawararam Ratchawaramahawihan', lat: 13.7437, lng: 100.4888, thbMin: 205, thbMax: 210, cashTagZh: '门票与渡船', cashTagEn: 'ticket + ferry', noteZh: '河岸标志性陶瓷主塔，傍晚返回唐人街酒店休息。', noteEn: 'Iconic riverside temple; cross-river ferry coins handy.' },
+      { id: 7, icon: '🙏', day: 3, time: '09:30', shortZh: '车程 25–35 分钟', shortEn: '25–35 min drive', name: 'The Shrine of Erawan', lat: 13.7442, lng: 100.5404, thbMin: 0, thbMax: 200, cashTagZh: '香花供品', cashTagEn: 'offerings', noteZh: '上午参拜四面佛与观赏传统舞蹈（06:00–22:00）。', noteEn: 'Morning prayers and Thai dance offerings.' },
+      { id: 8, icon: '🛍️', day: 3, time: '11:00', shortZh: '步行可达', shortEn: 'Walkable', name: 'Ratchadamri / Siam Shopping District', lat: 13.7465, lng: 100.5393, thbMin: 0, thbMax: 500, cashTagZh: '商场多可刷卡', cashTagEn: 'cards accepted', noteZh: '在 CentralWorld / Siam 冷气商场逛街与用餐。', noteEn: 'Relaxed air-conditioned mall day around Siam.' },
+      { id: 9, icon: '🛶', day: 4, time: '08:00', shortZh: '退房后 ~1.5h 顺路', shortEn: '~1.5h en route', name: 'Damnoen Saduak Floating Market', lat: 13.5194, lng: 99.9597, thbMin: 150, thbMax: 400, cashTagZh: '船费与小吃', cashTagEn: 'boat & snacks', noteZh: '退房行李上车顺路停靠（07:00–13:00），体验水上船市。', noteEn: 'En-route stop after checkout for boat ride & snacks.' },
+      { id: 10, icon: '🚂', day: 4, time: '11:00', shortZh: '车程约 25 分钟', shortEn: '~25 min drive', name: 'Rom Hup Market', lat: 13.4073, lng: 99.9985, thbMin: 100, thbMax: 250, cashTagZh: '水果与小吃', cashTagEn: 'fruit & bites', noteZh: '美功铁道市场，提前与司机核对当日火车进站时间。', noteEn: 'Maeklong Railway Market; check train times with driver.' },
+      { id: 11, icon: '🏨', day: 4, time: '16:00', shortZh: '车程约 2.5 小时', shortEn: '~2.5h south', name: 'The Lapa Hotel Hua Hin', lat: 12.5484, lng: 99.9619, thbMin: 0, thbMax: 0, cashTagZh: '已订住宿', cashTagEn: 'Booked', noteZh: '回程中途 1 晚休整，位于 4 号公路旁，含泳池。', noteEn: 'Overnight rest stop on Highway 4 in Hua Hin.' },
+      { id: 12, icon: '🍽️', day: 4, time: '18:00', shortZh: '车程 10–15 分钟', shortEn: '10–15 min', name: 'Hua Hin Dinner / Rest Stop', lat: 12.5684, lng: 99.9577, thbMin: 300, thbMax: 600, cashTagZh: '晚餐', cashTagEn: 'dinner', noteZh: '华欣酒店周边或海边餐厅晚餐，早点休息。', noteEn: 'Dinner near hotel before early Day 5 departure.' },
+      { id: 13, icon: '☕', day: 5, time: '12:00', shortZh: '华欣出发约 4.5 小时', shortEn: '~4.5h from Hua Hin', name: 'Chumphon / PTT Rest Stop', lat: 10.4930, lng: 99.1800, thbMin: 150, thbMax: 300, cashTagZh: '午餐与咖啡', cashTagEn: 'lunch & coffee', noteZh: '南返中途午餐、咖啡与洗手间补给站。', noteEn: 'Midday highway lunch, coffee, and rest stop.' },
+      { id: 14, icon: '🛂', day: 5, time: '17:30', shortZh: '回程共 ~780 km', shortEn: '~780 km return', name: 'Padang Besar', lat: 6.6632, lng: 100.3204, thbMin: 0, thbMax: 0, cashTagZh: '返程通关', cashTagEn: 'Return', noteZh: '办理泰马返程通关，结束 5 天 4 夜行程。', noteEn: 'Return border immigration to conclude the trip.' }
+    ];
+
+    const CHECKLIST = {
+      zh: [
+        { icon: '🛂', text: '护照有效期 > 6 个月' },
+        { icon: '👕', text: '大皇宫：遮肩及膝' },
+        { icon: '💵', text: '备 20 / 50 / 100 泰铢' },
+        { icon: '🧥', text: '颈枕与薄外套' },
+        { icon: '💊', text: '晕车药与常备药' }
+      ],
+      en: [
+        { icon: '🛂', text: 'Passport 6+ months' },
+        { icon: '👕', text: 'Grand Palace: modest attire' },
+        { icon: '💵', text: 'THB 20 / 50 / 100 notes' },
+        { icon: '🧥', text: 'Neck pillow & jacket' },
+        { icon: '💊', text: 'Motion sickness & meds' }
+      ]
+    };
+
+    const COPY = {
+      zh: {
+        topStatus: '~1,940 km · 14 站',
+        title: '泰国公路之旅',
+        meta: '2027年3月24–28日 · 5天4夜 · 9人',
+        progressLbl: '打卡进度',
+        all: '全部',
+        dayPill: d => `第${d}天`,
+        dayHeader: (d, info) => `第${d}天, ${info.date}`,
+        nextPrefix: '下一站',
+        navBtn: '📍 导航',
+        checkBtn: '打卡',
+        checkedBtn: '✅ 已打卡',
+        cashBoxLbl: '💵 现金',
+        cashHeading: '每人预备现金',
+        cashNote: '不含包车、酒店与购物 · 1 THB ≈ 0.1225 MYR',
+        fuel: '油费/过路费',
+        tickets: '门票/船费',
+        meals: '餐饮/休息站',
+        checklistHeading: '行前检查'
+      },
+      en: {
+        topStatus: '~1,940 km · 14 stops',
+        title: 'Thailand Road Trip',
+        meta: '24–28 Mar 2027 · 5D4N · 9 Pax',
+        progressLbl: 'Progress',
+        all: 'All',
+        dayPill: d => `Day ${d}`,
+        dayHeader: (d, info) => `Day ${d}, ${info.date}`,
+        nextPrefix: 'Next Stop',
+        navBtn: '📍 Go',
+        checkBtn: 'Check',
+        checkedBtn: '✅ Done',
+        cashBoxLbl: '💵 Cash',
+        cashHeading: 'Cash / Pax',
+        cashNote: 'Excl. van, hotels & shopping · 1 THB ≈ 0.1225 MYR',
+        fuel: 'Fuel & Tolls',
+        tickets: 'Tickets & Boats',
+        meals: 'Meals & Stops',
+        checklistHeading: 'Checklist'
+      }
+    };
+
+    let state = {
+      lang: 'zh',
+      day: 'all',
+      checked: [],
+      expanded: [4, 6, 9],
+      checklist: []
+    };
+
+    function formatCashRange(stop) {
+      if (stop.thbMax === 0) {
+        return state.lang === 'zh' ? `0 THB · ${stop.cashTagZh}` : `0 THB · ${stop.cashTagEn}`;
+      }
+      const myrMin = (stop.thbMin * THB_TO_MYR).toFixed(0);
+      const myrMax = (stop.thbMax * THB_TO_MYR).toFixed(0);
+      const thbText = stop.thbMin === stop.thbMax ? `${stop.thbMax}` : `${stop.thbMin}–${stop.thbMax}`;
+      const myrText = myrMin === myrMax ? `≈ MYR ${myrMax}` : `≈ MYR ${myrMin}–${myrMax}`;
+      const tag = state.lang === 'zh' ? stop.cashTagZh : stop.cashTagEn;
+      return `THB ${thbText} (${myrText}) · ${tag}`;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = Object.assign(state, JSON.parse(raw));
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function mapsUrl(stop) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stop.lat + ',' + stop.lng)}`;
+    }
+
+    function nextStop() {
+      return STOPS.find(s => !state.checked.includes(s.id)) || STOPS[STOPS.length - 1];
+    }
+
+    function renderNextStop() {
+      const t = COPY[state.lang];
+      const s = nextStop();
+      const isDone = state.checked.includes(s.id);
+      const note = state.lang === 'zh' ? s.noteZh : s.noteEn;
+      document.getElementById('next-stop-box').innerHTML = `
+        <p class="text-xs font-bold text-pink-200/90">${t.nextPrefix} · ${state.checked.length}/${STOPS.length} · ${t.dayPill(s.day)} ${s.time}</p>
+        <div class="mt-1 flex items-center gap-2.5">
+          <span class="text-2xl sm:text-3xl" aria-hidden="true">${s.icon}</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white">${s.name}</h2>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-purple-100/90">${note}</p>
+        <div class="mt-4 flex flex-wrap items-center gap-2.5">
+          <a href="${mapsUrl(s)}" target="_blank" rel="noopener noreferrer" class="btn-nav inline-flex items-center rounded-xl px-4 py-2 text-xs sm:text-sm font-bold">${t.navBtn}</a>
+          <button type="button" data-check="${s.id}" class="rounded-xl border border-white/25 bg-[#1c0c33] px-4 py-2 text-xs sm:text-sm font-semibold text-purple-100 hover:bg-[#2a134b] transition">${isDone ? t.checkedBtn : t.checkBtn}</button>
+        </div>
+      `;
+    }
+
+    function renderDayPills() {
+      const t = COPY[state.lang];
+      const days = ['all', 1, 2, 3, 4, 5];
+      document.getElementById('day-pills').innerHTML = days.map(d => {
+        const active = state.day === d;
+        const label = d === 'all' ? t.all : t.dayPill(d);
+        return `<button type="button" data-day="${d}" class="filter-pill rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold ${active ? 'is-active' : ''}">${label}</button>`;
+      }).join('');
+    }
+
+    function renderItinerary() {
+      const t = COPY[state.lang];
+      const days = state.day === 'all' ? [1, 2, 3, 4, 5] : [state.day];
+      const container = document.getElementById('itinerary-container');
+
+      container.innerHTML = days.map(d => {
+        const info = DAY_BANNERS[d];
+        const title = state.lang === 'zh' ? info.titleZh : info.titleEn;
+        const stops = STOPS.filter(s => s.day === d);
+
+        const rowsHtml = stops.map(s => {
+          const isDone = state.checked.includes(s.id);
+          const isOpen = state.expanded.includes(s.id);
+          const shortLbl = state.lang === 'zh' ? s.shortZh : s.shortEn;
+          const note = state.lang === 'zh' ? s.noteZh : s.noteEn;
+          const cashChip = s.thbMax === 0
+            ? `<span class="cash-chip is-free">✓ ${state.lang === 'zh' ? s.cashTagZh : s.cashTagEn}</span>`
+            : `<span class="cash-chip">฿ ${s.thbMin === s.thbMax ? s.thbMax : s.thbMin + '–' + s.thbMax}</span>`;
+
+          return `
+            <article class="stop-row rounded-2xl overflow-hidden ${isDone ? 'is-checked' : ''} ${isOpen ? 'is-open' : ''}">
+              <button type="button" data-expand="${s.id}" class="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left cursor-pointer">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="shrink-0 text-sm sm:text-base font-black text-[#f43f8e] tabular-nums">${s.time}</span>
+                  <span class="cat-badge" aria-hidden="true">${s.icon}</span>
+                  <div class="min-w-0">
+                    <h4 class="stop-title text-sm sm:text-base font-bold text-white truncate">${s.name}</h4>
+                    <div class="mt-0.5 flex flex-wrap items-center gap-1.5">
+                      <span class="text-xs text-purple-300/80 truncate">${shortLbl}</span>
+                      ${cashChip}
+                    </div>
+                  </div>
+                </div>
+                <span class="check-circle shrink-0 ${isDone ? 'is-done' : ''}" data-check="${s.id}" role="button" tabindex="0" aria-label="${t.checkBtn}">✓</span>
+              </button>
+              <div class="stop-drawer px-4 pb-4 pt-1 space-y-3 border-t border-white/10">
+                <p class="text-xs sm:text-sm leading-relaxed text-purple-100/90">${note}</p>
+                <div class="cash-box rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-purple-100">
+                  ${t.cashBoxLbl}：<span class="text-amber-300 font-bold">${formatCashRange(s)}</span>
+                </div>
+                <a href="${mapsUrl(s)}" target="_blank" rel="noopener noreferrer" class="btn-nav inline-flex items-center rounded-xl px-4 py-2 text-xs sm:text-sm font-bold">${t.navBtn}</a>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        return `
+          <div class="space-y-2.5">
+            <div class="${info.cls} rounded-2xl px-5 py-3.5 flex items-center justify-between shadow">
+              <div>
+                <p class="text-xs font-bold text-white/85">${t.dayHeader(d, info)}</p>
+                <h3 class="text-xl sm:text-2xl font-black text-white">${title}</h3>
+              </div>
+              ${info.svg}
+            </div>
+            <div class="space-y-2">${rowsHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderChecklist() {
+      const t = COPY[state.lang];
+      const items = CHECKLIST[state.lang];
+      document.getElementById('checklist-heading').textContent = t.checklistHeading;
+      document.getElementById('checklist-badge').textContent = `${state.checklist.length} / ${items.length}`;
+      document.getElementById('checklist-items').innerHTML = items.map((item, i) => {
+        const checked = state.checklist.includes(i);
+        return `
+          <li>
+            <label class="flex items-center gap-3 cursor-pointer select-none">
+              <input type="checkbox" data-cl="${i}" ${checked ? 'checked' : ''} class="h-4 w-4 rounded accent-[#f43f8e]" />
+              <span class="text-base" aria-hidden="true">${item.icon}</span>
+              <span class="${checked ? 'line-through text-purple-400/70' : 'text-purple-100'}">${item.text}</span>
+            </label>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function render() {
+      const t = COPY[state.lang];
+      document.getElementById('top-status').textContent = t.topStatus;
+      document.getElementById('hero-title').textContent = t.title;
+      document.getElementById('hero-meta').textContent = t.meta;
+      document.getElementById('progress-label').textContent = t.progressLbl;
+      document.getElementById('progress-count').textContent = `${state.checked.length} / ${STOPS.length}`;
+      document.getElementById('cash-heading').textContent = t.cashHeading;
+      document.getElementById('cash-note').textContent = t.cashNote;
+      document.getElementById('lbl-fuel').textContent = t.fuel;
+      document.getElementById('lbl-tickets').textContent = t.tickets;
+      document.getElementById('lbl-meals').textContent = t.meals;
+
+      renderNextStop();
+      renderDayPills();
+      renderItinerary();
+      renderChecklist();
+    }
+
+    document.addEventListener('click', (e) => {
+      const dayBtn = e.target.closest('[data-day]');
+      if (dayBtn) {
+        const v = dayBtn.dataset.day;
+        state.day = v === 'all' ? 'all' : Number(v);
+        saveState();
+        render();
+        return;
+      }
+
+      const checkEl = e.target.closest('[data-check]');
+      if (checkEl) {
+        e.stopPropagation();
+        const id = Number(checkEl.dataset.check);
+        state.checked = state.checked.includes(id)
+          ? state.checked.filter(x => x !== id)
+          : [...state.checked, id];
+        saveState();
+        render();
+        return;
+      }
+
+      const expandBtn = e.target.closest('[data-expand]');
+      if (expandBtn) {
+        const id = Number(expandBtn.dataset.expand);
+        state.expanded = state.expanded.includes(id)
+          ? state.expanded.filter(x => x !== id)
+          : [...state.expanded, id];
+        saveState();
+        renderItinerary();
+      }
+    });
+
+    document.getElementById('checklist-items').addEventListener('change', (e) => {
+      const cb = e.target.closest('[data-cl]');
+      if (!cb) return;
+      const idx = Number(cb.dataset.cl);
+      state.checklist = cb.checked
+        ? [...new Set([...state.checklist, idx])]
+        : state.checklist.filter(x => x !== idx);
+      saveState();
+      renderChecklist();
+    });
+
+    document.getElementById('btn-lang').addEventListener('click', () => {
+      state.lang = state.lang === 'zh' ? 'en' : 'zh';
+      saveState();
+      render();
+    });
+
+    document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+    loadState();
+    render();
+  </script>
+</body>
+</html>
