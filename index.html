@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-title" content="泰国公路之旅" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%2386198f'/%3E%3Ctext x='90' y='112' text-anchor='middle' font-family='-apple-system,sans-serif' font-size='72' font-weight='800' fill='white'%3ETH%3C/text%3E%3C/svg%3E" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%2386198f'/%3E%3Ctext x='96' y='120' text-anchor='middle' font-family='-apple-system,sans-serif' font-size='76' font-weight='800' fill='white'%3ETH%3C/text%3E%3C/svg%3E" />
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%222027%20Thailand%20Road%20Trip%22%2C%22short_name%22%3A%22%E6%B3%B0%E5%9B%BD%E5%85%AC%E8%B7%AF%E4%B9%8B%E6%97%85%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230c0416%22%2C%22theme_color%22%3A%22%2386198f%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%2796%27%2520fill%3D%27%252386198f%27%2F%253E%253Ctext%2520x%3D%27256%27%2520y%3D%27320%27%2520text-anchor%3D%27middle%27%2520font-family%3D%27sans-serif%27%2520font-size%3D%27200%27%2520font-weight%3D%27800%27%2520fill%3D%27white%27%253ETH%3C%2Ftext%3E%253C%2Fsvg%3E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%222027%20Thailand%20Road%20Trip%22%2C%22short_name%22%3A%22%E6%B3%B0%E5%9B%BD%E5%85%AC%E8%B7%AF%E4%B9%8B%E6%97%85%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230c0416%22%2C%22theme_color%22%3A%22%2386198f%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%2796%27%2520fill%3D%27%252386198f%27%2F%253E%253Ctext%2520x%3D%27256%27%2520y%3D%27320%27%2520text-anchor%3D%27middle%27%2520font-family%3D%27sans-serif%27%2520font-size%3D%27200%27%2520font-weight%3D%27800%27%2520fill%3D%27white%27%253ETH%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -143,6 +143,9 @@
     }
     .day-banner-temple {
       background: linear-gradient(90deg, #9a3412 0%, #c2410c 55%, #ea580c 100%);
+    }
+    .day-banner-ayutthaya {
+      background: linear-gradient(90deg, #854d0e 0%, #b45309 55%, #d97706 100%);
     }
     .day-banner-mall {
       background: linear-gradient(90deg, #115e59 0%, #0f766e 60%, #0d9488 100%);
@@ -276,7 +279,7 @@
   <div class="no-print sticky top-0 z-30 flex items-center justify-between gap-2 px-4 py-2.5 bg-[#0c0416]/90 backdrop-blur border-b border-white/10">
     <div class="flex items-center gap-2 text-xs text-purple-200">
       <span class="inline-block h-2 w-2 rounded-full bg-[#f43f8e]"></span>
-      <span id="top-status">~1,940 km · 14 站</span>
+      <span id="top-status">~2,100 km · 18 站</span>
     </div>
     <div class="flex items-center gap-2">
       <button id="btn-lang" type="button" class="rounded-full border border-white/20 bg-[#1f0e38] px-3 py-1 text-xs font-semibold text-white hover:bg-[#2e1652] transition">
@@ -292,17 +295,17 @@
   <header class="sunset-hero">
     <div class="mx-auto max-w-3xl px-4 pt-7 pb-3 text-center">
       <p class="text-xs sm:text-sm font-semibold tracking-wide text-amber-100/95">
-        Padang Besar → Bangkok → Hua Hin
+        Padang Besar → Bangkok → Ayutthaya → Hua Hin
       </p>
       <h1 id="hero-title" class="mt-1.5 text-3xl sm:text-5xl font-black tracking-tight text-white drop-shadow">
         泰国公路之旅
       </h1>
       <p id="hero-meta" class="mt-2 text-xs sm:text-sm font-semibold text-amber-100/95">
-        2027年3月24–28日 · 5天4夜 · 9人
+        2027年3月24–29日 · 6天5夜 · 9人
       </p>
       <div class="mt-3 inline-flex items-center gap-2 rounded-full bg-black/25 px-3.5 py-1 text-xs font-semibold text-amber-100 backdrop-blur-sm border border-white/15">
         <span id="progress-label">打卡进度</span>
-        <span id="progress-count" class="font-bold text-amber-300">0 / 14</span>
+        <span id="progress-count" class="font-bold text-amber-300">0 / 18</span>
       </div>
     </div>
 
@@ -357,29 +360,29 @@
         <span class="text-xl" aria-hidden="true">💵</span>
         <h2 id="cash-heading" class="text-lg font-extrabold text-white">每人预备现金</h2>
       </div>
-      <p class="text-3xl sm:text-4xl font-black tracking-tight text-[#f43f8e]">THB 4,000–7,778</p>
-      <p class="text-sm font-semibold text-purple-200">≈ MYR 490–953</p>
-      <p id="cash-note" class="text-xs text-purple-300/80">不含包车租金、酒店与购物。1 THB ≈ 0.1225 MYR</p>
+      <p class="text-3xl sm:text-4xl font-black tracking-tight text-[#f43f8e]">THB 4,600–8,800</p>
+      <p class="text-sm font-semibold text-purple-200">≈ MYR 564–1,078</p>
+      <p id="cash-note" class="text-xs text-purple-300/80">不含包车、酒店与购物 · 1 THB ≈ 0.1225 MYR</p>
       <div class="pt-3 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
         <div class="rounded-xl bg-[#120621] border border-white/10 p-3 flex items-center gap-2.5">
           <span class="text-lg" aria-hidden="true">⛽</span>
           <div>
-            <p class="text-purple-300" id="lbl-fuel">油费与过路费</p>
-            <p class="font-bold text-white">THB 4,500–7,000</p>
+            <p class="text-purple-300" id="lbl-fuel">油费/过路费</p>
+            <p class="font-bold text-white">THB 5,200–7,800</p>
           </div>
         </div>
         <div class="rounded-xl bg-[#120621] border border-white/10 p-3 flex items-center gap-2.5">
           <span class="text-lg" aria-hidden="true">🎟️</span>
           <div>
-            <p class="text-purple-300" id="lbl-tickets">门票与船费</p>
-            <p class="font-bold text-white">THB 1,500–3,000</p>
+            <p class="text-purple-300" id="lbl-tickets">门票/船费</p>
+            <p class="font-bold text-white">THB 1,800–3,300</p>
           </div>
         </div>
         <div class="rounded-xl bg-[#120621] border border-white/10 p-3 flex items-center gap-2.5">
           <span class="text-lg" aria-hidden="true">🍜</span>
           <div>
-            <p class="text-purple-300" id="lbl-meals">合餐与休息站</p>
-            <p class="font-bold text-white">THB 2,000–4,000</p>
+            <p class="text-purple-300" id="lbl-meals">餐饮/休息站</p>
+            <p class="font-bold text-white">THB 2,400–4,800</p>
           </div>
         </div>
       </div>
@@ -399,7 +402,7 @@
   </main>
 
   <script>
-    const STORAGE_KEY = 'th_roadtrip_neon_2027_v1';
+    const STORAGE_KEY = 'th_roadtrip_neon_2027_v2';
     const THB_TO_MYR = 0.1225;
 
     const DAY_BANNERS = {
@@ -432,6 +435,20 @@
       },
       3: {
         date: '26/3',
+        titleZh: '大城遗迹一日游',
+        titleEn: 'Ayutthaya Day Trip',
+        cls: 'day-banner-ayutthaya',
+        svg: `<svg viewBox="0 0 44 44" class="h-11 w-11 shrink-0 anim-temple text-amber-100" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+          <path d="M22 5v5" stroke-linecap="round"/>
+          <path d="M18 14h8l1.5 5h-11L18 14Z" fill="rgba(254,243,199,0.28)"/>
+          <path d="M14 23h16l2 8H12l2-8Z" fill="rgba(254,243,199,0.22)"/>
+          <path d="M8 35h28" stroke-linecap="round"/>
+          <circle cx="9" cy="24" r="3.5" fill="rgba(251,191,36,0.3)" stroke-width="1.5"/>
+          <circle cx="35" cy="24" r="3.5" fill="rgba(251,191,36,0.3)" stroke-width="1.5"/>
+        </svg>`
+      },
+      4: {
+        date: '27/3',
         titleZh: '祈福与逛街',
         titleEn: 'Shrine & Shopping',
         cls: 'day-banner-mall',
@@ -442,8 +459,8 @@
           <path d="M5 36h34" stroke-linecap="round"/>
         </svg>`
       },
-      4: {
-        date: '27/3',
+      5: {
+        date: '28/3',
         titleZh: '市集与华欣',
         titleEn: 'Markets & Hua Hin',
         cls: 'day-banner-market',
@@ -454,8 +471,8 @@
           <path d="M7 40h32" stroke="#fde047" stroke-width="1.5" stroke-dasharray="4 4" stroke-linecap="round"/>
         </svg>`
       },
-      5: {
-        date: '28/3',
+      6: {
+        date: '29/3',
         titleZh: '满载南归',
         titleEn: 'Heading South',
         cls: 'day-banner-south',
@@ -470,43 +487,47 @@
 
     const STOPS = [
       { id: 1, icon: '🛂', day: 1, time: '06:00', shortZh: '出发关口', shortEn: 'Border Start', name: 'Padang Besar', lat: 6.6632, lng: 100.3204, thbMin: 0, thbMax: 0, cashTagZh: '免门票', cashTagEn: 'Free', noteZh: '办理泰马出入境通关，清点行李上车，沿 4 号公路北上（约 950 km）。', noteEn: 'Clear border immigration, load luggage, and head north on Highway 4 (~950 km).' },
-      { id: 2, icon: '🏠', day: 1, time: '19:30', shortZh: '距关口 ~950 km', shortEn: '~950 km from border', name: 'Airbnb: Home in Khet Pom Prap Sattru Phai (Hosted by Kp)', lat: 13.7495, lng: 100.5112, thbMin: 0, thbMax: 0, cashTagZh: '已订 Airbnb', cashTagEn: 'Booked', noteZh: '已预订 Airbnb 民宿（房东 Kp），9 人入住，靠近唐人街与大皇宫。入住前在 Airbnb App 确认门锁密码与包车下车点。', noteEn: 'Booked Airbnb (Hosted by Kp) for 9 pax near Chinatown. Confirm exact door address & van drop-off in the Airbnb app before arrival.' },
+      { id: 2, icon: '🏠', day: 1, time: '19:30', shortZh: '距关口 ~950 km', shortEn: '~950 km from border', name: 'Airbnb: Home in Khet Pom Prap Sattru Phai (Hosted by Kp)', lat: 13.7495, lng: 100.5112, thbMin: 0, thbMax: 0, cashTagZh: '已订 Airbnb', cashTagEn: 'Booked', noteZh: '已预订 Airbnb 民宿（房东 Kp），9 人入住（24–28 Mar，4晚），靠近唐人街与大皇宫。入住前确认门锁密码与包车下车点。', noteEn: 'Booked Airbnb (Hosted by Kp) for 9 pax near Chinatown (24–28 Mar, 4 nights). Confirm exact door address & van drop-off in the Airbnb app.' },
       { id: 3, icon: '🍜', day: 1, time: '20:30', shortZh: '步行 / 短途可达', shortEn: 'Nearby', name: 'Chinatown Bangkok (Yaowarat)', lat: 13.7401, lng: 100.5096, thbMin: 300, thbMax: 600, cashTagZh: '小吃与海鲜', cashTagEn: 'street food', noteZh: '24 小时热闹街区，下车后轻松吃海鲜、燕窝与街头小吃。', noteEn: 'Lively evening street food, seafood, and snacks.' },
       { id: 4, icon: '🏯', day: 2, time: '08:30', shortZh: '车程 20–30 分钟', shortEn: '20–30 min drive', name: 'The Grand Palace', lat: 13.7500, lng: 100.4913, thbMin: 500, thbMax: 500, cashTagZh: '门票', cashTagEn: 'ticket', noteZh: '趁早避开酷热与团客，着装须遮肩及膝。', noteEn: 'Visit early to beat heat & crowds; modest attire required.' },
       { id: 5, icon: '🥖', day: 2, time: '12:00', shortZh: '车程 15–20 分钟', shortEn: '15–20 min drive', name: 'Wang Lang Market', lat: 13.7554, lng: 100.4862, thbMin: 150, thbMax: 350, cashTagZh: '午餐与烘焙', cashTagEn: 'lunch & snacks', noteZh: '过河午餐，平价泰式小吃与烘焙（09:00–18:00）。', noteEn: 'Riverside lunch with Thai snacks and bakeries.' },
       { id: 6, icon: '🛕', day: 2, time: '14:00', shortZh: '车程 10–15 分钟', shortEn: '10–15 min drive', name: 'Wat Arun Ratchawararam Ratchawaramahawihan', lat: 13.7437, lng: 100.4888, thbMin: 205, thbMax: 210, cashTagZh: '门票与渡船', cashTagEn: 'ticket + ferry', noteZh: '河岸标志性陶瓷主塔，傍晚返回民宿休息。', noteEn: 'Iconic riverside temple; cross-river ferry coins handy.' },
-      { id: 7, icon: '🙏', day: 3, time: '09:30', shortZh: '车程 25–35 分钟', shortEn: '25–35 min drive', name: 'The Shrine of Erawan', lat: 13.7442, lng: 100.5404, thbMin: 0, thbMax: 200, cashTagZh: '香花供品', cashTagEn: 'offerings', noteZh: '上午参拜四面佛与观赏传统舞蹈（06:00–22:00）。', noteEn: 'Morning prayers and Thai dance offerings.' },
-      { id: 8, icon: '🛍️', day: 3, time: '11:00', shortZh: '步行可达', shortEn: 'Walkable', name: 'Ratchadamri / Siam Shopping District', lat: 13.7465, lng: 100.5393, thbMin: 0, thbMax: 500, cashTagZh: '商场多可刷卡', cashTagEn: 'cards accepted', noteZh: '在 CentralWorld / Siam 冷气商场逛街与用餐。', noteEn: 'Relaxed air-conditioned mall day around Siam.' },
-      { id: 9, icon: '🛶', day: 4, time: '08:00', shortZh: '退房后 ~1.5h 顺路', shortEn: '~1.5h en route', name: 'Damnoen Saduak Floating Market', lat: 13.5194, lng: 99.9597, thbMin: 150, thbMax: 400, cashTagZh: '船费与小吃', cashTagEn: 'boat & snacks', noteZh: '退房行李上车顺路停靠（07:00–13:00），体验水上船市。', noteEn: 'En-route stop after checkout for boat ride & snacks.' },
-      { id: 10, icon: '🚂', day: 4, time: '11:00', shortZh: '车程约 25 分钟', shortEn: '~25 min drive', name: 'Rom Hup Market', lat: 13.4073, lng: 99.9985, thbMin: 100, thbMax: 250, cashTagZh: '水果与小吃', cashTagEn: 'fruit & bites', noteZh: '美功铁道市场，提前与司机核对当日火车进站时间。', noteEn: 'Maeklong Railway Market; check train times with driver.' },
-      { id: 11, icon: '🏨', day: 4, time: '16:00', shortZh: '车程约 2.5 小时', shortEn: '~2.5h south', name: 'The Lapa Hotel Hua Hin', lat: 12.5484, lng: 99.9619, thbMin: 0, thbMax: 0, cashTagZh: '已订住宿', cashTagEn: 'Booked', noteZh: '回程中途 1 晚休整，位于 4 号公路旁，含泳池。', noteEn: 'Overnight rest stop on Highway 4 in Hua Hin.' },
-      { id: 12, icon: '🍽️', day: 4, time: '18:00', shortZh: '车程 10–15 分钟', shortEn: '10–15 min', name: 'Hua Hin Dinner / Rest Stop', lat: 12.5684, lng: 99.9577, thbMin: 300, thbMax: 600, cashTagZh: '晚餐', cashTagEn: 'dinner', noteZh: '华欣酒店周边或海边餐厅晚餐，早点休息。', noteEn: 'Dinner near hotel before early Day 5 departure.' },
-      { id: 13, icon: '☕', day: 5, time: '12:00', shortZh: '华欣出发约 4.5 小时', shortEn: '~4.5h from Hua Hin', name: 'Chumphon / PTT Rest Stop', lat: 10.4930, lng: 99.1800, thbMin: 150, thbMax: 300, cashTagZh: '午餐与咖啡', cashTagEn: 'lunch & coffee', noteZh: '南返中途午餐、咖啡与洗手间补给站。', noteEn: 'Midday highway lunch, coffee, and rest stop.' },
-      { id: 14, icon: '🛂', day: 5, time: '17:30', shortZh: '回程共 ~780 km', shortEn: '~780 km return', name: 'Padang Besar', lat: 6.6632, lng: 100.3204, thbMin: 0, thbMax: 0, cashTagZh: '返程通关', cashTagEn: 'Return', noteZh: '办理泰马返程通关，结束 5 天 4 夜行程。', noteEn: 'Return border immigration to conclude the trip.' }
+      { id: 7, icon: '🏛️', day: 3, time: '09:30', shortZh: '车程约 1.5 小时', shortEn: '~1.5h north', name: 'Wat Mahathat (Ayutthaya)', lat: 14.3570, lng: 100.5674, thbMin: 50, thbMax: 50, cashTagZh: '门票', cashTagEn: 'ticket', noteZh: '大城府经典“树抱佛头”遗址，周五人流比周末少。注意防晒补水。', noteEn: 'Famous Buddha head in tree roots. Less crowded on Friday; bring sun protection & water.' },
+      { id: 8, icon: '🛕', day: 3, time: '11:00', shortZh: '车程 5 分钟', shortEn: '5 min drive', name: 'Wat Phra Si Sanphet', lat: 14.3559, lng: 100.5586, thbMin: 50, thbMax: 50, cashTagZh: '门票', cashTagEn: 'ticket', noteZh: '大城王朝王室寺庙遗址与标志性三座佛塔。', noteEn: 'Royal temple ruins featuring three iconic chedis.' },
+      { id: 9, icon: '🦐', day: 3, time: '12:30', shortZh: '市区车程 10 分钟', shortEn: '10 min drive', name: 'Ayutthaya River Prawn Lunch', lat: 14.3532, lng: 100.5689, thbMin: 300, thbMax: 600, cashTagZh: '河虾午餐', cashTagEn: 'prawn lunch', noteZh: '品尝大城招牌炭烤大头河虾，餐后吹冷气小憩。', noteEn: 'Signature grilled giant river prawn lunch for the group.' },
+      { id: 10, icon: '🌅', day: 3, time: '15:00', shortZh: '河对岸约 15 分钟', shortEn: '15 min across river', name: 'Wat Chaiwatthanaram', lat: 14.3432, lng: 100.5419, thbMin: 50, thbMax: 50, cashTagZh: '门票', cashTagEn: 'ticket', noteZh: '湄南河畔最壮观的古高棉式佛塔群，适合拍照后返回曼谷民宿。', noteEn: 'Riverside Khmer-style temple ruins; head back to Bangkok Airbnb after photos.' },
+      { id: 11, icon: '🙏', day: 4, time: '09:30', shortZh: '车程 25–35 分钟', shortEn: '25–35 min drive', name: 'The Shrine of Erawan', lat: 13.7442, lng: 100.5404, thbMin: 0, thbMax: 200, cashTagZh: '香花供品', cashTagEn: 'offerings', noteZh: '大城一日游后的轻松市区日：上午参拜四面佛与观赏传统舞蹈。', noteEn: 'Easy city day after Ayutthaya: morning prayers and Thai dance offerings.' },
+      { id: 12, icon: '🛍️', day: 4, time: '11:00', shortZh: '步行可达', shortEn: 'Walkable', name: 'Ratchadamri / Siam Shopping District', lat: 13.7465, lng: 100.5393, thbMin: 0, thbMax: 500, cashTagZh: '商场多可刷卡', cashTagEn: 'cards accepted', noteZh: '在 CentralWorld / Siam 冷气商场逛街与用餐，恢复体力。', noteEn: 'Relaxed air-conditioned mall day around Siam & CentralWorld.' },
+      { id: 13, icon: '🛶', day: 5, time: '08:00', shortZh: '退房后 ~1.5h 顺路', shortEn: '~1.5h en route', name: 'Damnoen Saduak Floating Market', lat: 13.5194, lng: 99.9597, thbMin: 150, thbMax: 400, cashTagZh: '船费与小吃', cashTagEn: 'boat & snacks', noteZh: '退房行李上车顺路停靠（07:00–13:00），体验水上船市。', noteEn: 'En-route stop after checkout for boat ride & snacks.' },
+      { id: 14, icon: '🚂', day: 5, time: '11:00', shortZh: '车程约 25 分钟', shortEn: '~25 min drive', name: 'Rom Hup Market', lat: 13.4073, lng: 99.9985, thbMin: 100, thbMax: 250, cashTagZh: '水果与小吃', cashTagEn: 'fruit & bites', noteZh: '美功铁道市场，提前与司机核对当日火车进站时间。', noteEn: 'Maeklong Railway Market; check train times with driver.' },
+      { id: 15, icon: '🏨', day: 5, time: '16:00', shortZh: '车程约 2.5 小时', shortEn: '~2.5h south', name: 'The Lapa Hotel Hua Hin', lat: 12.5484, lng: 99.9619, thbMin: 0, thbMax: 0, cashTagZh: '已订住宿', cashTagEn: 'Booked', noteZh: '回程中途 1 晚休整，位于 4 号公路旁，含泳池。', noteEn: 'Overnight rest stop on Highway 4 in Hua Hin.' },
+      { id: 16, icon: '🍽️', day: 5, time: '18:00', shortZh: '车程 10–15 分钟', shortEn: '10–15 min', name: 'Hua Hin Dinner / Rest Stop', lat: 12.5684, lng: 99.9577, thbMin: 300, thbMax: 600, cashTagZh: '晚餐', cashTagEn: 'dinner', noteZh: '华欣酒店周边或海边餐厅晚餐，早点休息。', noteEn: 'Dinner near hotel before early Day 6 departure.' },
+      { id: 17, icon: '☕', day: 6, time: '12:00', shortZh: '华欣出发约 4.5 小时', shortEn: '~4.5h from Hua Hin', name: 'Chumphon / PTT Rest Stop', lat: 10.4930, lng: 99.1800, thbMin: 150, thbMax: 300, cashTagZh: '午餐与咖啡', cashTagEn: 'lunch & coffee', noteZh: '南返中途午餐、咖啡与洗手间补给站。', noteEn: 'Midday highway lunch, coffee, and rest stop.' },
+      { id: 18, icon: '🛂', day: 6, time: '17:30', shortZh: '回程共 ~780 km', shortEn: '~780 km return', name: 'Padang Besar', lat: 6.6632, lng: 100.3204, thbMin: 0, thbMax: 0, cashTagZh: '返程通关', cashTagEn: 'Return', noteZh: '办理泰马返程通关，结束 6 天 5 夜行程。', noteEn: 'Return border immigration to conclude the trip.' }
     ];
 
     const CHECKLIST = {
       zh: [
         { icon: '🛂', text: '护照有效期 > 6 个月' },
-        { icon: '👕', text: '大皇宫：遮肩及膝' },
+        { icon: '👕', text: '大皇宫与大城寺庙：遮肩及膝' },
         { icon: '💵', text: '备 20 / 50 / 100 泰铢' },
-        { icon: '🧥', text: '颈枕与薄外套' },
+        { icon: '🧥', text: '颈枕、薄外套与防晒帽' },
         { icon: '💊', text: '晕车药与常备药' }
       ],
       en: [
         { icon: '🛂', text: 'Passport 6+ months' },
-        { icon: '👕', text: 'Grand Palace: modest attire' },
+        { icon: '👕', text: 'Grand Palace & Ayutthaya: modest attire' },
         { icon: '💵', text: 'THB 20 / 50 / 100 notes' },
-        { icon: '🧥', text: 'Neck pillow & jacket' },
+        { icon: '🧥', text: 'Neck pillow, jacket & sun hat' },
         { icon: '💊', text: 'Motion sickness & meds' }
       ]
     };
 
     const COPY = {
       zh: {
-        topStatus: '~1,940 km · 14 站',
+        topStatus: '~2,100 km · 18 站',
         title: '泰国公路之旅',
-        meta: '2027年3月24–28日 · 5天4夜 · 9人',
+        meta: '2027年3月24–29日 · 6天5夜 · 9人',
         progressLbl: '打卡进度',
         all: '全部',
         dayPill: d => `第${d}天`,
@@ -524,9 +545,9 @@
         checklistHeading: '行前检查'
       },
       en: {
-        topStatus: '~1,940 km · 14 stops',
+        topStatus: '~2,100 km · 18 stops',
         title: 'Thailand Road Trip',
-        meta: '24–28 Mar 2027 · 5D4N · 9 Pax',
+        meta: '24–29 Mar 2027 · 6D5N · 9 Pax',
         progressLbl: 'Progress',
         all: 'All',
         dayPill: d => `Day ${d}`,
@@ -549,7 +570,7 @@
       lang: 'zh',
       day: 'all',
       checked: [],
-      expanded: [2, 4, 6, 9],
+      expanded: [2, 4, 7, 13],
       checklist: []
     };
 
@@ -605,7 +626,7 @@
 
     function renderDayPills() {
       const t = COPY[state.lang];
-      const days = ['all', 1, 2, 3, 4, 5];
+      const days = ['all', 1, 2, 3, 4, 5, 6];
       document.getElementById('day-pills').innerHTML = days.map(d => {
         const active = state.day === d;
         const label = d === 'all' ? t.all : t.dayPill(d);
@@ -615,7 +636,7 @@
 
     function renderItinerary() {
       const t = COPY[state.lang];
-      const days = state.day === 'all' ? [1, 2, 3, 4, 5] : [state.day];
+      const days = state.day === 'all' ? [1, 2, 3, 4, 5, 6] : [state.day];
       const container = document.getElementById('itinerary-container');
 
       container.innerHTML = days.map(d => {
